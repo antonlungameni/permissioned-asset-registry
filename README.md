@@ -100,9 +100,8 @@ Expected output: 39 passing tests across Deployment, Ownership, Asset Registrati
 | | |
 | --- | --- |
 | **Network** | Ethereum Sepolia (testnet) |
-| **Contract address** | `0xd0Bc0ba13F4B220c8b659297E3805b6f37d706a2` |
-| **Etherscan** | [0xd0Bc0ba...d706a2#code](https://sepolia.etherscan.io/address/0xd0Bc0ba13F4B220c8b659297E3805b6f37d706a2#code) |
-| **Sourcify** | [11155111/0xd0Bc0ba...d706a2](https://repo.sourcify.dev/11155111/0xd0Bc0ba13F4B220c8b659297E3805b6f37d706a2) |
+| **Contract address** | `0xbc74a7544C33152aaEAD91F65c6E63cd6Cb94131` |
+| **Etherscan** | [0xbc74a7...94131#code](https://sepolia.etherscan.io/address/0xbc74a7544C33152aaEAD91F65c6E63cd6Cb94131#code) |
 
 The contract source is verified and publicly readable via both Etherscan and Sourcify.
 

@@ -43,6 +43,7 @@ contract PermissionedAssetRegistry {
     mapping(bytes32 => Asset)   private _assets;
     mapping(bytes32 => bool)    private _assetExists;
     mapping(address => bool)    private _whitelist;
+    bytes32[]                   private _assetIds;
 
     // -------------------------------------------------------------------------
     // Events
@@ -136,6 +137,7 @@ contract PermissionedAssetRegistry {
             active:       true
         });
         _assetExists[assetId] = true;
+        _assetIds.push(assetId);
 
         emit AssetRegistered(assetId, valuationNAD, timestamp);
     }
@@ -187,17 +189,35 @@ contract PermissionedAssetRegistry {
      * @notice Returns the complete asset record including description, valuation, and jurisdiction.
      *         Access is restricted to the owner and whitelisted institutions, reflecting the
      *         permissioned disclosure requirements of regulated financial data environments.
+     *         Existence is checked before access control so callers receive a meaningful error
+     *         regardless of their authorisation status.
      * @param assetId The unique identifier of the asset to retrieve.
      * @return The full Asset struct.
      */
-    function getAssetFull(bytes32 assetId)
-        external
-        view
-        onlyOwnerOrWhitelisted
-        returns (Asset memory)
-    {
+    function getAssetFull(bytes32 assetId) external view returns (Asset memory) {
         if (!_assetExists[assetId]) revert AssetNotFound();
+        if (msg.sender != owner && !_whitelist[msg.sender]) revert Unauthorized();
         return _assets[assetId];
+    }
+
+    /**
+     * @notice Returns all registered asset IDs, including deactivated ones.
+     *         Restricted to the owner and whitelisted institutions. Pair each ID with
+     *         getAssetFull to retrieve full records, or getAssetPublic for public fields.
+     * @return An array of every assetId that has been registered.
+     */
+    function getAllAssetIds() external view returns (bytes32[] memory) {
+        if (msg.sender != owner && !_whitelist[msg.sender]) revert Unauthorized();
+        return _assetIds;
+    }
+
+    /**
+     * @notice Returns the total number of registered assets (active and inactive).
+     *         Callable by anyone — reveals only a count, no asset data.
+     * @return The number of assets registered so far.
+     */
+    function getAssetCount() external view returns (uint256) {
+        return _assetIds.length;
     }
 
     /**

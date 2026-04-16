@@ -33,13 +33,10 @@ async function main() {
 
   console.log("\nSubmitting verification to Etherscan...");
   try {
-    await hre.run(
-      { scope: "verify", task: "etherscan" },
-      {
-        address: contractAddress,
-        constructorArgs: [],
-      },
-    );
+    await hre.tasks.getTask(["verify", "etherscan"]).run({
+      address: contractAddress,
+      constructorArgs: [],
+    });
     console.log(
       `Verified: https://sepolia.etherscan.io/address/${contractAddress}#code`,
     );
